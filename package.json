@@ -1,0 +1,68 @@
+{
+  "name": "frontend-template",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Boilerplate for Frontend application with server-side rendering and e2e and unit testing configurations",
+  "scripts": {
+    "dev": "next dev --turbo",
+    "build": "op run --env-file='.env' --no-masking -- next build",
+    "test": "op run --env-file='.env' --no-masking -- vitest run",
+    "test-coverage": "op run --env-file='.env' --no-masking -- vitest run --coverage",
+    "test-watch": "op run --env-file='.env' --no-masking -- vitest",
+    "test-e2e": "playwright test",
+    "test-e2e-watch": "playwright test --ui",
+    "start": "op run --env-file='.env' --no-masking -- next start",
+    "lint": "eslint \"**/*.{ts,tsx}\" && pnpm stylelint",
+    "lint-fix": "eslint \"**/*.{ts,tsx}\" --fix && pnpm stylelint --fix",
+    "prepare": "husky install",
+    "stylelint": "stylelint \"**/*.{css,scss,sass}\"",
+    "check-deps": "knip"
+  },
+  "dependencies": {
+    "@emotion/cache": "11.14.0",
+    "@emotion/react": "11.14.0",
+    "@emotion/styled": "11.14.0",
+    "@mui/material": "6.4.7",
+    "@mui/material-nextjs": "6.4.3",
+    "classnames": "2.5.1",
+    "mongoose": "8.8.2",
+    "next": "14.2.25",
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "sharp": "0.33.5"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.9.0",
+    "@playwright/test": "1.42.1",
+    "@testing-library/react": "14.3.1",
+    "@types/node": "20.12.7",
+    "@types/react": "18.2.22",
+    "@types/react-dom": "18.2.7",
+    "@vitejs/plugin-react": "4.3.1",
+    "@vitest/coverage-v8": "1.6.0",
+    "commitlint": "17.7.1",
+    "conventional-changelog-conventionalcommits": "7.0.2",
+    "eslint": "9.27.0",
+    "eslint-plugin-oev": "2.0.3",
+    "happy-dom": "13.10.1",
+    "husky": "8.0.3",
+    "knip": "5.61.3",
+    "lint-staged": "16.0.0",
+    "mongodb-memory-server": "10.1.2",
+    "stylelint": "16.4.0",
+    "stylelint-plugin-oev": "0.1.1",
+    "typescript": "5.4.5",
+    "vitest": "1.6.0",
+    "vitest-axe": "0.1.0"
+  },
+  "packageManager": "pnpm@10.11.0",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "sharp"
+    ]
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx}": "eslint",
+    "*.{css,scss,sass}": "stylelint"
+  }
+}
